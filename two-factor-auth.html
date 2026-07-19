@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Two Factor Authentication</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+<style>
+
+body{
+background:#f4f7fc;
+font-family:Arial;
+}
+
+.container{
+margin-top:40px;
+}
+
+.card{
+border:none;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>🔐 Two Factor Authentication</h2>
+
+<br>
+
+
+<div class="card p-4">
+
+
+<div class="row g-3">
+
+
+<div class="col-md-4">
+
+<input id="username"
+class="form-control"
+placeholder="Username">
+
+</div>
+
+
+<div class="col-md-4">
+
+<select id="role"
+class="form-control">
+
+<option>Student</option>
+
+<option>Faculty</option>
+
+<option>Admin</option>
+
+</select>
+
+</div>
+
+
+<div class="col-md-4">
+
+<button onclick="generateOTP()"
+class="btn btn-primary w-100">
+
+Generate OTP
+
+</button>
+
+</div>
+
+
+<div class="col-md-6">
+
+<input id="otp"
+class="form-control"
+placeholder="Enter OTP">
+
+</div>
+
+
+<div class="col-md-6">
+
+<button onclick="verifyOTP()"
+class="btn btn-success w-100">
+
+Verify OTP
+
+</button>
+
+</div>
+
+
+<div class="col-md-12">
+
+<p id="message"
+class="fw-bold"></p>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<br>
+
+
+<table class="table table-bordered">
+
+
+<thead class="table-dark">
+
+<tr>
+
+<th>ID</th>
+<th>User</th>
+<th>Role</th>
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="authTable"></tbody>
+
+
+</table>
+
+
+<a href="dashboard.html"
+class="btn btn-success">
+
+⬅ Back Dashboard
+
+</a>
+
+
+</div>
+
+
+
+<script>
+
+
+let generatedOTP="";
+
+
+let logs =
+JSON.parse(localStorage.getItem("authLogs")) || [];
+
+
+
+function generateOTP(){
+
+
+generatedOTP =
+Math.floor(100000 + Math.random()*900000);
+
+
+alert("Your OTP is : "+generatedOTP);
+
+
+}
+
+
+
+function verifyOTP(){
+
+
+let status;
+
+
+if(otp.value == generatedOTP){
+
+status="Verified";
+
+message.innerHTML="✅ Authentication Successful";
+
+message.style.color="green";
+
+
+}
+
+else{
+
+status="Failed";
+
+message.innerHTML="❌ Invalid OTP";
+
+message.style.color="red";
+
+}
+
+
+
+logs.push({
+
+user:username.value,
+
+role:role.value,
+
+status:status
+
+});
+
+
+
+localStorage.setItem(
+"authLogs",
+JSON.stringify(logs)
+);
+
+
+
+showLogs();
+
+
+}
+
+
+
+function showLogs(){
+
+
+let table =
+document.getElementById("authTable");
+
+
+table.innerHTML="";
+
+
+logs.forEach((l,index)=>{
+
+
+table.innerHTML += `
+
+<tr>
+
+<td>${index+1}</td>
+
+<td>${l.user}</td>
+
+<td>${l.role}</td>
+
+<td>${l.status}</td>
+
+</tr>
+
+`;
+
+});
+
+
+}
+
+
+
+showLogs();
+
+
+</script>
+
+
+</body>
+</html>

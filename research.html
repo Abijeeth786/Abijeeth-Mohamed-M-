@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Research & Innovation Management</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+<style>
+
+body{
+background:#f4f7fc;
+font-family:Arial;
+}
+
+.container{
+margin-top:30px;
+}
+
+.card{
+border:none;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>🧪 Research & Innovation Management</h2>
+
+<br>
+
+
+<div class="card p-4">
+
+
+<div class="row g-3">
+
+
+<div class="col-md-3">
+
+<input id="title"
+class="form-control"
+placeholder="Project Title">
+
+</div>
+
+
+<div class="col-md-3">
+
+<input id="area"
+class="form-control"
+placeholder="Research Area">
+
+</div>
+
+
+<div class="col-md-3">
+
+<input id="guide"
+class="form-control"
+placeholder="Project Guide">
+
+</div>
+
+
+<div class="col-md-3">
+
+<input id="team"
+class="form-control"
+placeholder="Team Members">
+
+</div>
+
+
+<div class="col-md-4">
+
+<select id="type"
+class="form-control">
+
+<option>Research Project</option>
+
+<option>Student Innovation</option>
+
+<option>Publication</option>
+
+<option>Patent</option>
+
+</select>
+
+</div>
+
+
+<div class="col-md-4">
+
+<input id="publication"
+class="form-control"
+placeholder="Publication / Patent Details">
+
+</div>
+
+
+<div class="col-md-4">
+
+<select id="status"
+class="form-control">
+
+<option>Started</option>
+
+<option>In Progress</option>
+
+<option>Completed</option>
+
+</select>
+
+</div>
+
+
+<div class="col-md-12">
+
+<textarea id="description"
+class="form-control"
+placeholder="Research Description"></textarea>
+
+</div>
+
+
+<div class="col-md-12">
+
+<button onclick="addResearch()"
+class="btn btn-primary w-100">
+
+Save Research Details
+
+</button>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<br>
+
+
+<table class="table table-bordered table-hover">
+
+
+<thead class="table-info">
+
+<tr>
+
+<th>ID</th>
+<th>Title</th>
+<th>Type</th>
+<th>Guide</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="researchTable"></tbody>
+
+
+</table>
+
+
+<a href="dashboard.html"
+class="btn btn-success">
+
+⬅ Back Dashboard
+
+</a>
+
+
+</div>
+
+
+
+<script>
+
+
+let research =
+JSON.parse(localStorage.getItem("research")) || [];
+
+
+
+function showResearch(){
+
+
+let table =
+document.getElementById("researchTable");
+
+
+table.innerHTML="";
+
+
+research.forEach((r,index)=>{
+
+
+table.innerHTML += `
+
+<tr>
+
+<td>${index+1}</td>
+
+<td>${r.title}</td>
+
+<td>${r.type}</td>
+
+<td>${r.guide}</td>
+
+<td>${r.status}</td>
+
+
+<td>
+
+<button class="btn btn-danger btn-sm"
+onclick="deleteResearch(${index})">
+
+Delete
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+
+}
+
+
+
+function addResearch(){
+
+
+let data={
+
+title:title.value,
+
+area:area.value,
+
+guide:guide.value,
+
+team:team.value,
+
+type:type.value,
+
+publication:publication.value,
+
+status:status.value,
+
+description:description.value
+
+};
+
+
+
+if(data.title==""){
+
+alert("Enter Project Title");
+
+return;
+
+}
+
+
+
+research.push(data);
+
+
+
+localStorage.setItem(
+"research",
+JSON.stringify(research)
+);
+
+
+
+showResearch();
+
+
+}
+
+
+
+function deleteResearch(index){
+
+
+research.splice(index,1);
+
+
+localStorage.setItem(
+"research",
+JSON.stringify(research)
+);
+
+
+showResearch();
+
+
+}
+
+
+
+showResearch();
+
+
+</script>
+
+
+</body>
+</html>

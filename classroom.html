@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Classroom Management</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+<style>
+
+body{
+background:#f4f7fc;
+font-family:Arial;
+}
+
+.container{
+margin-top:30px;
+}
+
+.card{
+border:none;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>🏫 Classroom Management</h2>
+
+<br>
+
+
+<div class="card p-4">
+
+
+<div class="row g-3">
+
+
+<div class="col-md-3">
+
+<input id="room"
+class="form-control"
+placeholder="Room Number">
+
+</div>
+
+
+<div class="col-md-3">
+
+<input id="building"
+class="form-control"
+placeholder="Building Name">
+
+</div>
+
+
+<div class="col-md-3">
+
+<input id="floor"
+class="form-control"
+placeholder="Floor Number">
+
+</div>
+
+
+<div class="col-md-3">
+
+<select id="type"
+class="form-control">
+
+<option>Classroom</option>
+
+<option>Laboratory</option>
+
+<option>Seminar Hall</option>
+
+<option>Auditorium</option>
+
+</select>
+
+</div>
+
+
+<div class="col-md-4">
+
+<input id="capacity"
+class="form-control"
+placeholder="Capacity">
+
+</div>
+
+
+<div class="col-md-4">
+
+<input id="equipment"
+class="form-control"
+placeholder="Equipment Details">
+
+</div>
+
+
+<div class="col-md-4">
+
+<select id="status"
+class="form-control">
+
+<option>Available</option>
+
+<option>Occupied</option>
+
+<option>Maintenance</option>
+
+</select>
+
+</div>
+
+
+<div class="col-md-12">
+
+<button onclick="addClassroom()"
+class="btn btn-primary w-100">
+
+Save Classroom
+
+</button>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<br>
+
+
+<table class="table table-bordered table-hover">
+
+
+<thead class="table-info">
+
+<tr>
+
+<th>ID</th>
+<th>Room</th>
+<th>Building</th>
+<th>Type</th>
+<th>Capacity</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="classTable"></tbody>
+
+
+</table>
+
+
+<a href="dashboard.html"
+class="btn btn-success">
+
+⬅ Back Dashboard
+
+</a>
+
+
+</div>
+
+
+
+<script>
+
+
+let classrooms =
+JSON.parse(localStorage.getItem("classrooms")) || [];
+
+
+
+function showClassrooms(){
+
+
+let table =
+document.getElementById("classTable");
+
+
+table.innerHTML="";
+
+
+classrooms.forEach((c,index)=>{
+
+
+table.innerHTML += `
+
+<tr>
+
+<td>${index+1}</td>
+
+<td>${c.room}</td>
+
+<td>${c.building}</td>
+
+<td>${c.type}</td>
+
+<td>${c.capacity}</td>
+
+<td>${c.status}</td>
+
+
+<td>
+
+<button class="btn btn-danger btn-sm"
+onclick="deleteClassroom(${index})">
+
+Delete
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+
+}
+
+
+
+function addClassroom(){
+
+
+let data={
+
+room:room.value,
+
+building:building.value,
+
+floor:floor.value,
+
+type:type.value,
+
+capacity:capacity.value,
+
+equipment:equipment.value,
+
+status:status.value
+
+};
+
+
+
+if(data.room==""){
+
+alert("Enter Room Number");
+
+return;
+
+}
+
+
+
+classrooms.push(data);
+
+
+
+localStorage.setItem(
+"classrooms",
+JSON.stringify(classrooms)
+);
+
+
+
+showClassrooms();
+
+
+}
+
+
+
+function deleteClassroom(index){
+
+
+classrooms.splice(index,1);
+
+
+localStorage.setItem(
+"classrooms",
+JSON.stringify(classrooms)
+);
+
+
+showClassrooms();
+
+
+}
+
+
+
+showClassrooms();
+
+
+</script>
+
+
+</body>
+</html>

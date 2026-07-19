@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Environmental Sustainability Management</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+<style>
+
+body{
+background:#f4f7fc;
+font-family:Arial;
+}
+
+.container{
+margin-top:30px;
+}
+
+.card{
+border:none;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>🌱 Environmental Sustainability Management</h2>
+
+<br>
+
+
+<div class="card p-4">
+
+
+<div class="row g-3">
+
+
+<div class="col-md-3">
+
+<input id="activity"
+class="form-control"
+placeholder="Activity Name">
+
+</div>
+
+
+<div class="col-md-3">
+
+<input id="department"
+class="form-control"
+placeholder="Department">
+
+</div>
+
+
+<div class="col-md-3">
+
+<input id="date"
+type="date"
+class="form-control">
+
+</div>
+
+
+<div class="col-md-3">
+
+<input id="participants"
+class="form-control"
+placeholder="Participants">
+
+</div>
+
+
+<div class="col-md-4">
+
+<select id="category"
+class="form-control">
+
+<option>Green Activity</option>
+
+<option>Energy Monitoring</option>
+
+<option>Waste Management</option>
+
+<option>Tree Plantation</option>
+
+</select>
+
+</div>
+
+
+<div class="col-md-4">
+
+<input id="energy"
+class="form-control"
+placeholder="Energy Usage">
+
+</div>
+
+
+<div class="col-md-4">
+
+<input id="waste"
+class="form-control"
+placeholder="Waste Details">
+
+</div>
+
+
+<div class="col-md-12">
+
+<button onclick="addSustainability()"
+class="btn btn-success w-100">
+
+Save Sustainability Record
+
+</button>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<br>
+
+
+<table class="table table-bordered table-hover">
+
+
+<thead class="table-success">
+
+<tr>
+
+<th>ID</th>
+<th>Activity</th>
+<th>Category</th>
+<th>Department</th>
+<th>Participants</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="sustainTable"></tbody>
+
+
+</table>
+
+
+<a href="dashboard.html"
+class="btn btn-primary">
+
+⬅ Back Dashboard
+
+</a>
+
+
+</div>
+
+
+
+<script>
+
+
+let records =
+JSON.parse(localStorage.getItem("sustainability")) || [];
+
+
+
+function showRecords(){
+
+
+let table =
+document.getElementById("sustainTable");
+
+
+table.innerHTML="";
+
+
+records.forEach((r,index)=>{
+
+
+table.innerHTML += `
+
+<tr>
+
+<td>${index+1}</td>
+
+<td>${r.activity}</td>
+
+<td>${r.category}</td>
+
+<td>${r.department}</td>
+
+<td>${r.participants}</td>
+
+
+<td>
+
+<button class="btn btn-danger btn-sm"
+onclick="deleteRecord(${index})">
+
+Delete
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+
+}
+
+
+
+function addSustainability(){
+
+
+let data={
+
+activity:activity.value,
+
+department:department.value,
+
+date:date.value,
+
+participants:participants.value,
+
+category:category.value,
+
+energy:energy.value,
+
+waste:waste.value
+
+};
+
+
+
+if(data.activity==""){
+
+alert("Enter Activity Name");
+
+return;
+
+}
+
+
+
+records.push(data);
+
+
+
+localStorage.setItem(
+"sustainability",
+JSON.stringify(records)
+);
+
+
+
+showRecords();
+
+
+}
+
+
+
+function deleteRecord(index){
+
+
+records.splice(index,1);
+
+
+localStorage.setItem(
+"sustainability",
+JSON.stringify(records)
+);
+
+
+showRecords();
+
+
+}
+
+
+
+showRecords();
+
+
+</script>
+
+
+</body>
+</html>

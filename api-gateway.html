@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ERP API Gateway</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+<style>
+
+body{
+background:#f4f7fc;
+font-family:Arial;
+}
+
+.container{
+margin-top:30px;
+}
+
+.card{
+border:none;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>🌐 ERP API Gateway Management</h2>
+
+<br>
+
+
+<div class="card p-4">
+
+
+<div class="row g-3">
+
+
+<div class="col-md-3">
+
+<input id="apiName"
+class="form-control"
+placeholder="API Name">
+
+</div>
+
+
+<div class="col-md-3">
+
+<input id="endpoint"
+class="form-control"
+placeholder="Endpoint">
+
+</div>
+
+
+<div class="col-md-3">
+
+<select id="method"
+class="form-control">
+
+<option>GET</option>
+
+<option>POST</option>
+
+<option>PUT</option>
+
+<option>DELETE</option>
+
+</select>
+
+</div>
+
+
+<div class="col-md-3">
+
+<select id="status"
+class="form-control">
+
+<option>Active</option>
+
+<option>Inactive</option>
+
+<option>Testing</option>
+
+</select>
+
+</div>
+
+
+<div class="col-md-4">
+
+<input id="service"
+class="form-control"
+placeholder="Service Module">
+
+</div>
+
+
+<div class="col-md-4">
+
+<input id="key"
+class="form-control"
+placeholder="API Key">
+
+</div>
+
+
+<div class="col-md-4">
+
+<input id="access"
+class="form-control"
+placeholder="Access Control">
+
+</div>
+
+
+<div class="col-md-12">
+
+<button onclick="addAPI()"
+class="btn btn-primary w-100">
+
+Save API Details
+
+</button>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<br>
+
+
+<table class="table table-bordered table-hover">
+
+
+<thead class="table-info">
+
+<tr>
+
+<th>ID</th>
+<th>API Name</th>
+<th>Method</th>
+<th>Service</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="apiTable"></tbody>
+
+
+</table>
+
+
+<a href="dashboard.html"
+class="btn btn-success">
+
+⬅ Back Dashboard
+
+</a>
+
+
+</div>
+
+
+
+<script>
+
+
+let apis =
+JSON.parse(localStorage.getItem("apis")) || [];
+
+
+
+function showAPI(){
+
+
+let table =
+document.getElementById("apiTable");
+
+
+table.innerHTML="";
+
+
+apis.forEach((a,index)=>{
+
+
+table.innerHTML += `
+
+<tr>
+
+<td>${index+1}</td>
+
+<td>${a.apiName}</td>
+
+<td>${a.method}</td>
+
+<td>${a.service}</td>
+
+<td>${a.status}</td>
+
+
+<td>
+
+<button class="btn btn-danger btn-sm"
+onclick="deleteAPI(${index})">
+
+Delete
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+
+}
+
+
+
+function addAPI(){
+
+
+let data={
+
+apiName:apiName.value,
+
+endpoint:endpoint.value,
+
+method:method.value,
+
+status:status.value,
+
+service:service.value,
+
+key:key.value,
+
+access:access.value
+
+};
+
+
+
+if(data.apiName==""){
+
+alert("Enter API Name");
+
+return;
+
+}
+
+
+
+apis.push(data);
+
+
+
+localStorage.setItem(
+"apis",
+JSON.stringify(apis)
+);
+
+
+
+showAPI();
+
+
+}
+
+
+
+function deleteAPI(index){
+
+
+apis.splice(index,1);
+
+
+localStorage.setItem(
+"apis",
+JSON.stringify(apis)
+);
+
+
+showAPI();
+
+
+}
+
+
+
+showAPI();
+
+
+</script>
+
+
+</body>
+</html>

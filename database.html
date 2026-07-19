@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Database Management</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+<style>
+
+body{
+background:#f4f7fc;
+font-family:Arial;
+}
+
+.container{
+margin-top:30px;
+}
+
+.card{
+border:none;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.box{
+text-align:center;
+padding:20px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>🗄️ Database Management</h2>
+
+<br>
+
+
+<div class="row g-4">
+
+
+<div class="col-md-4">
+
+<div class="card box">
+
+<h3 id="students">0</h3>
+
+<p>🎓 Total Students</p>
+
+</div>
+
+</div>
+
+
+<div class="col-md-4">
+
+<div class="card box">
+
+<h3 id="parents">0</h3>
+
+<p>👨‍👩‍👦 Total Parents</p>
+
+</div>
+
+</div>
+
+
+<div class="col-md-4">
+
+<div class="card box">
+
+<h3 id="complaints">0</h3>
+
+<p>📢 Total Complaints</p>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<br>
+
+
+<div class="card p-4">
+
+
+<h4>💾 Backup & Restore</h4>
+
+<br>
+
+
+<button onclick="backupData()"
+class="btn btn-primary">
+
+Export Database
+
+</button>
+
+
+<br><br>
+
+
+<input type="file"
+id="restoreFile"
+class="form-control">
+
+
+<br>
+
+
+<button onclick="restoreData()"
+class="btn btn-success">
+
+Restore Database
+
+</button>
+
+
+</div>
+
+
+<br>
+
+
+<div class="card p-4">
+
+
+<h4>📊 Database Information</h4>
+
+<ul>
+
+<li>Student Records Storage</li>
+
+<li>Parent Records Storage</li>
+
+<li>Complaint Records Storage</li>
+
+<li>Local Data Security</li>
+
+<li>Backup Management</li>
+
+</ul>
+
+
+</div>
+
+
+<br>
+
+
+<a href="dashboard.html"
+class="btn btn-warning">
+
+⬅ Back Dashboard
+
+</a>
+
+
+</div>
+
+
+
+<script>
+
+
+function loadData(){
+
+
+students.innerHTML =
+(JSON.parse(localStorage.getItem("students"))||[]).length;
+
+
+parents.innerHTML =
+(JSON.parse(localStorage.getItem("parents"))||[]).length;
+
+
+complaints.innerHTML =
+(JSON.parse(localStorage.getItem("complaints"))||[]).length;
+
+
+}
+
+
+
+function backupData(){
+
+
+let data={
+
+students:
+localStorage.getItem("students"),
+
+parents:
+localStorage.getItem("parents"),
+
+complaints:
+localStorage.getItem("complaints")
+
+};
+
+
+let file =
+new Blob(
+[JSON.stringify(data)],
+{
+type:"application/json"
+}
+);
+
+
+
+let link =
+document.createElement("a");
+
+
+link.href=
+URL.createObjectURL(file);
+
+
+link.download=
+"ERP_Backup.json";
+
+
+link.click();
+
+
+}
+
+
+
+function restoreData(){
+
+
+let file =
+restoreFile.files[0];
+
+
+if(!file){
+
+alert("Select Backup File");
+
+return;
+
+}
+
+
+
+let reader =
+new FileReader();
+
+
+reader.onload=function(e){
+
+
+let data =
+JSON.parse(e.target.result);
+
+
+localStorage.setItem(
+"students",
+data.students
+);
+
+
+localStorage.setItem(
+"parents",
+data.parents
+);
+
+
+localStorage.setItem(
+"complaints",
+data.complaints
+);
+
+
+
+alert("Database Restored Successfully");
+
+
+loadData();
+
+
+}
+
+
+
+reader.readAsText(file);
+
+
+
+}
+
+
+
+loadData();
+
+
+</script>
+
+
+</body>
+</html>

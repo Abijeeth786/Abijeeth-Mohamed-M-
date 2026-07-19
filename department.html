@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Department Management</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+<style>
+
+body{
+background:#f4f7fc;
+font-family:Arial;
+}
+
+.container{
+margin-top:30px;
+}
+
+.card{
+border:none;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>🏢 Department Management</h2>
+
+<br>
+
+
+<div class="card p-4">
+
+
+<div class="row g-3">
+
+
+<div class="col-md-3">
+<input id="code"
+class="form-control"
+placeholder="Department Code">
+</div>
+
+
+<div class="col-md-3">
+<input id="department"
+class="form-control"
+placeholder="Department Name">
+</div>
+
+
+<div class="col-md-3">
+<input id="hod"
+class="form-control"
+placeholder="HOD Name">
+</div>
+
+
+<div class="col-md-3">
+<input id="year"
+class="form-control"
+placeholder="Established Year">
+</div>
+
+
+<div class="col-md-4">
+<input id="course"
+class="form-control"
+placeholder="Course Name">
+</div>
+
+
+<div class="col-md-4">
+<input id="students"
+class="form-control"
+placeholder="Student Strength">
+</div>
+
+
+<div class="col-md-4">
+<input id="faculty"
+class="form-control"
+placeholder="Faculty Count">
+</div>
+
+
+<div class="col-md-12">
+
+<button onclick="addDepartment()"
+class="btn btn-primary w-100">
+
+Save Department
+
+</button>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<br>
+
+
+<table class="table table-bordered table-hover">
+
+
+<thead class="table-primary">
+
+<tr>
+
+<th>ID</th>
+<th>Code</th>
+<th>Department</th>
+<th>HOD</th>
+<th>Course</th>
+<th>Students</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="departmentTable"></tbody>
+
+
+</table>
+
+
+<a href="dashboard.html"
+class="btn btn-success">
+
+⬅ Back Dashboard
+
+</a>
+
+
+</div>
+
+
+
+<script>
+
+
+let departments =
+JSON.parse(localStorage.getItem("departments")) || [];
+
+
+
+function showDepartments(){
+
+
+let table =
+document.getElementById("departmentTable");
+
+
+table.innerHTML="";
+
+
+departments.forEach((d,index)=>{
+
+
+table.innerHTML += `
+
+<tr>
+
+<td>${index+1}</td>
+
+<td>${d.code}</td>
+
+<td>${d.department}</td>
+
+<td>${d.hod}</td>
+
+<td>${d.course}</td>
+
+<td>${d.students}</td>
+
+
+<td>
+
+<button class="btn btn-danger btn-sm"
+onclick="deleteDepartment(${index})">
+
+Delete
+
+</button>
+
+</td>
+
+
+</tr>
+
+`;
+
+});
+
+
+}
+
+
+
+function addDepartment(){
+
+
+let data={
+
+code:code.value,
+
+department:department.value,
+
+hod:hod.value,
+
+year:year.value,
+
+course:course.value,
+
+students:students.value,
+
+faculty:faculty.value
+
+};
+
+
+
+if(data.department==""){
+
+alert("Enter Department Name");
+
+return;
+
+}
+
+
+
+departments.push(data);
+
+
+localStorage.setItem(
+"departments",
+JSON.stringify(departments)
+);
+
+
+
+showDepartments();
+
+
+}
+
+
+
+function deleteDepartment(index){
+
+
+departments.splice(index,1);
+
+
+localStorage.setItem(
+"departments",
+JSON.stringify(departments)
+);
+
+
+showDepartments();
+
+
+}
+
+
+
+showDepartments();
+
+
+</script>
+
+
+</body>
+</html>

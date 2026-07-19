@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fees Management</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+background:#f4f7fc;
+font-family:Arial,sans-serif;
+}
+.container{
+margin-top:30px;
+}
+.card{
+border:none;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2 class="mb-4">💰 Fees Management</h2>
+
+<div class="card p-4">
+
+<div class="row g-2">
+
+<div class="col-md-3">
+<input type="text" id="name" class="form-control" placeholder="Student Name">
+</div>
+
+<div class="col-md-2">
+<input type="text" id="roll" class="form-control" placeholder="Roll No">
+</div>
+
+<div class="col-md-2">
+<input type="number" id="totalFees" class="form-control" placeholder="Total Fees">
+</div>
+
+<div class="col-md-2">
+<input type="number" id="paidFees" class="form-control" placeholder="Paid Fees">
+</div>
+
+<div class="col-md-3">
+<button class="btn btn-primary w-100" onclick="addFees()">Save</button>
+</div>
+
+</div>
+
+</div>
+
+<br>
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-primary">
+<tr>
+<th>Name</th>
+<th>Roll No</th>
+<th>Total Fees</th>
+<th>Paid Fees</th>
+<th>Balance</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="feesTable"></tbody>
+
+</table>
+
+<a href="dashboard.html" class="

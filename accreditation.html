@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Accreditation Management</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+<style>
+
+body{
+background:#f4f7fc;
+font-family:Arial;
+}
+
+.container{
+margin-top:30px;
+}
+
+.card{
+border:none;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>🏅 Accreditation Management</h2>
+
+<br>
+
+
+<div class="card p-4">
+
+
+<div class="row g-3">
+
+
+<div class="col-md-3">
+
+<select id="type"
+class="form-control">
+
+<option>NAAC</option>
+
+<option>NBA</option>
+
+<option>ISO</option>
+
+<option>Other</option>
+
+</select>
+
+</div>
+
+
+<div class="col-md-3">
+
+<input id="cycle"
+class="form-control"
+placeholder="Cycle Number">
+
+</div>
+
+
+<div class="col-md-3">
+
+<input id="department"
+class="form-control"
+placeholder="Department">
+
+</div>
+
+
+<div class="col-md-3">
+
+<input id="criteria"
+class="form-control"
+placeholder="Criteria Name">
+
+</div>
+
+
+<div class="col-md-4">
+
+<input id="score"
+class="form-control"
+placeholder="Score">
+
+</div>
+
+
+<div class="col-md-4">
+
+<input id="document"
+class="form-control"
+placeholder="Evidence Document">
+
+</div>
+
+
+<div class="col-md-4">
+
+<select id="status"
+class="form-control">
+
+<option>Pending</option>
+
+<option>Under Review</option>
+
+<option>Approved</option>
+
+<option>Expired</option>
+
+</select>
+
+</div>
+
+
+<div class="col-md-12">
+
+<button onclick="addAccreditation()"
+class="btn btn-primary w-100">
+
+Save Accreditation Record
+
+</button>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<br>
+
+
+<table class="table table-bordered table-hover">
+
+
+<thead class="table-info">
+
+<tr>
+
+<th>ID</th>
+<th>Type</th>
+<th>Department</th>
+<th>Criteria</th>
+<th>Score</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="accreditTable"></tbody>
+
+
+</table>
+
+
+<a href="dashboard.html"
+class="btn btn-success">
+
+⬅ Back Dashboard
+
+</a>
+
+
+</div>
+
+
+
+<script>
+
+
+let accreditations =
+JSON.parse(localStorage.getItem("accreditations")) || [];
+
+
+
+function showAccreditation(){
+
+
+let table =
+document.getElementById("accreditTable");
+
+
+table.innerHTML="";
+
+
+accreditations.forEach((a,index)=>{
+
+
+table.innerHTML += `
+
+<tr>
+
+<td>${index+1}</td>
+
+<td>${a.type}</td>
+
+<td>${a.department}</td>
+
+<td>${a.criteria}</td>
+
+<td>${a.score}</td>
+
+<td>${a.status}</td>
+
+
+<td>
+
+<button class="btn btn-danger btn-sm"
+onclick="deleteAccreditation(${index})">
+
+Delete
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+
+}
+
+
+
+function addAccreditation(){
+
+
+let data={
+
+type:type.value,
+
+cycle:cycle.value,
+
+department:department.value,
+
+criteria:criteria.value,
+
+score:score.value,
+
+document:document.value,
+
+status:status.value
+
+};
+
+
+
+if(data.criteria==""){
+
+alert("Enter Criteria Name");
+
+return;
+
+}
+
+
+
+accreditations.push(data);
+
+
+
+localStorage.setItem(
+"accreditations",
+JSON.stringify(accreditations)
+);
+
+
+
+showAccreditation();
+
+
+}
+
+
+
+function deleteAccreditation(index){
+
+
+accreditations.splice(index,1);
+
+
+localStorage.setItem(
+"accreditations",
+JSON.stringify(accreditations)
+);
+
+
+showAccreditation();
+
+
+}
+
+
+
+showAccreditation();
+
+
+</script>
+
+
+</body>
+</html>
